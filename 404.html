@@ -7,34 +7,37 @@
     <title>Pagina Non Trovata | FRANCHIONI FABIO & C. S.N.C.</title>
     <meta name="robots" content="noindex, nofollow">
     
-    <!-- Preconnect -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <meta name="theme-color" content="#00aeef">
-    <link rel="stylesheet" href="./assets/styles.css">
-    <link rel="icon" type="image/x-icon" href="./assets/images/logoazzurro.ico">
-    <script src="https://cdn.tailwindcss.com"></script>
+    <meta name="theme-color" content="#009de2">
+    <link rel="stylesheet" href="/assets/tailwind.generated.css">
+    <link rel="stylesheet" href="/assets/styles.css">
+    <link rel="icon" type="image/x-icon" href="/assets/images/logos/logoazzurro.ico">
+    <link rel="apple-touch-icon" href="/assets/images/icons/icon-192.png">
 </head>
 
 <body class="flex flex-col min-h-screen bg-gray-50">
 
     <!-- Header Semplificato -->
-    <header class="bg-[#00aeef] p-2 lg:p-5 w-full shadow-md">
+    <header class="bg-[var(--brand-color)] p-2 lg:p-5 w-full shadow-md">
         <a href="/">
-            <img class="h-16 ml-2" src="./assets/images/logobianco.png" alt="FRANCHIONI FABIO & C. S.N.C.">
+            <img class="h-16 ml-2" src="/assets/images/logos/logobianco.png" alt="FRANCHIONI FABIO & C. S.N.C.">
         </a>
     </header>
 
     <!-- Contenuto 404 -->
     <main class="flex-grow flex flex-col items-center justify-center p-8 text-center">
-        <h1 class="text-9xl font-bold text-[#00aeef] mb-4">404</h1>
-        <h2 class="text-3xl font-semibold mb-4 text-gray-800">Ops! Pagina non trovata</h2>
-        <p class="text-lg text-gray-600 mb-8 max-w-md">
+        <h1 class="text-9xl font-bold text-[var(--brand-color)] mb-4">404</h1>
+        <h2 class="text-3xl font-semibold mb-4 text-[var(--text-color)]">Ops! Pagina non trovata</h2>
+        <p class="text-lg text-[var(--text-color)] mb-8 max-w-md">
             Ci dispiace, ma la pagina che stai cercando non esiste, è stata rimossa, ha cambiato nome o è temporaneamente non disponibile.
         </p>
-        <a href="/" class="bg-[#00aeef] text-white font-semibold py-3 px-8 rounded-full shadow-lg hover:scale-105 hover:bg-blue-600 transition-all duration-300">
+        <a href="/" class="error-button bg-[var(--brand-color)] text-white font-semibold py-3 px-8 rounded-full shadow-lg hover:scale-105 transition-all duration-300">
             Torna alla Home
         </a>
     </main>
+
+    <footer class="footer text-center p-2">
+        <a class="text-[var(--nav-hover-color)] underline" href="/privacy.html">Privacy e cookie</a>
+    </footer>
 
 </body>
 

@@ -1,12 +1,48 @@
 const slidesContainer = document.querySelector('.slides');
 const slides = document.querySelectorAll('.slide');
 const totalSlides = slides.length;
+const indicatorsContainer = document.querySelector('.carousel-indicators');
 let currentIndex = 0;
 let slideInterval;
 
+function createIndicators() {
+    for (let index = 0; index < totalSlides; index++) {
+        const indicator = document.createElement('button');
+        indicator.type = 'button';
+        indicator.className = 'carousel-indicator';
+        indicator.setAttribute('aria-label', `Vai all'immagine ${index + 1} di ${totalSlides}`);
+        indicator.addEventListener('click', () => goToSlide(index));
+        indicatorsContainer.appendChild(indicator);
+    }
+    updateIndicators();
+}
+
+function updateIndicators() {
+    const visibleIndex = currentIndex % totalSlides;
+    const indicators = indicatorsContainer.querySelectorAll('.carousel-indicator');
+    indicators.forEach((indicator, index) => {
+        const active = index === visibleIndex;
+        indicator.classList.toggle('active', active);
+        indicator.setAttribute('aria-current', active ? 'true' : 'false');
+    });
+}
+
+function goToSlide(index) {
+    currentIndex = index;
+    slidesContainer.style.transition = 'transform 1s ease-in-out';
+    slidesContainer.style.transform = `translateX(-${currentIndex * 100}%)`;
+    updateIndicators();
+}
+
 // Duplica le slide per creare un effetto infinito
 function duplicateSlides() {
-    slidesContainer.innerHTML += slidesContainer.innerHTML;
+    for (const slide of slides) {
+        const clone = slide.cloneNode();
+        clone.loading = 'lazy';
+        clone.removeAttribute('fetchpriority');
+        clone.setAttribute('aria-hidden', 'true');
+        slidesContainer.append(clone);
+    }
     slidesContainer.classList.add('duplicate');
 }
 
@@ -22,6 +58,7 @@ function stopSlideshow() {
 
 // Avvia e gestisci lo slideshow infinito
 function initSlideshow() {
+    createIndicators();
     duplicateSlides();
     startSlideshow();
 }
@@ -36,10 +73,12 @@ function nextSlide() {
             slidesContainer.style.transition = 'transform 1s ease-in-out'; // Riattiva la transizione
             currentIndex++;
             slidesContainer.style.transform = `translateX(-${currentIndex * 100}%)`;
+            updateIndicators();
         }, 50);
     } else {
         currentIndex++;
         slidesContainer.style.transform = `translateX(-${currentIndex * 100}%)`;
+        updateIndicators();
     }
 }
 
@@ -56,10 +95,12 @@ function prevSlide() {
         currentIndex--;
         slidesContainer.style.transform = `translateX(-${currentIndex * 100}%)`;
     }
+    updateIndicators();
 }
 
 function updateSlidePosition() {
     slidesContainer.style.transform = `translateX(-${currentIndex * 100}%)`;
+    updateIndicators();
 }
 
 // Eventi di navigazione con passive event listeners
@@ -83,7 +124,7 @@ initSlideshow();
 const header = document.querySelector('.header');
 
 window.addEventListener('scroll', () => {
-    if (window.scrollY > 100) { // or any other threshold value
+    if (window.scrollY > 110) {
         header.classList.add('scrolled');
     } else {
         header.classList.remove('scrolled');
@@ -91,59 +132,117 @@ window.addEventListener('scroll', () => {
 });
 
 
-//spostamento href header
-// Get all anchor links with an href attribute
-const anchorLinks = document.querySelectorAll('a[href*="#"]');
+const menu = document.getElementById('menu');
+const menuButton = document.querySelector('.menu-icon');
+const desktopLayout = window.matchMedia('(min-width: 1024px)');
 
-// Add an event listener to each anchor link
-anchorLinks.forEach((link) => {
-    link.addEventListener('click', (event) => {
-        // Get the target element (the section with the corresponding id)
-        const target = document.querySelector(link.getAttribute('href'));
-        
-        if (target) {
-            // Calculate the offset (in this case, the height of the header + 50px)
-            const offset = document.querySelector('.header').offsetHeight + 50;
+function updateMenuState() {
+    const isOpen = menu.classList.contains('active');
+    menu.inert = !desktopLayout.matches && !isOpen;
+    menuButton.setAttribute('aria-expanded', String(isOpen));
+    menuButton.setAttribute('aria-label', isOpen ? 'Chiudi il menu' : 'Apri il menu');
+}
 
-            // Scroll to the target element with the offset
-            window.scrollTo({
-                top: target.offsetTop - offset,
-                behavior: 'smooth',
-            });
+function toggleMenu() {
+    menu.classList.toggle('active');
+    updateMenuState();
+}
 
-            // Prevent the default anchor link behavior
-            event.preventDefault();
-        }
-    });
+menu.addEventListener('click', event => {
+    if (!desktopLayout.matches && menu.classList.contains('active') && event.target.closest('a[href]')) {
+        toggleMenu();
+    }
 });
 
-//menu hamburger
-function toggleMenu() {
-    const menu = document.getElementById('menu');
-    menu.classList.toggle('active');
+desktopLayout.addEventListener('change', updateMenuState);
+updateMenuState();
+
+const openingHours = document.querySelector('.opening-hours');
+
+function updateOpeningHoursWidth() {
+    if (!desktopLayout.matches) return;
+
+    // Measure the text after it has wrapped at the available width.
+    openingHours.style.removeProperty('--opening-hours-width');
+    const table = openingHours.getBoundingClientRect();
+    const scale = table.width / parseFloat(getComputedStyle(openingHours).width);
+    const range = document.createRange();
+    const rowWidths = Array.from(openingHours.querySelectorAll('td'), cell => {
+        range.selectNodeContents(cell);
+        const contentWidth = (range.getBoundingClientRect().right - table.left) / scale;
+        return contentWidth + parseFloat(getComputedStyle(cell).paddingRight);
+    });
+    openingHours.style.setProperty('--opening-hours-width', `${Math.ceil(Math.max(...rowWidths))}px`);
+}
+
+if (openingHours) {
+    new ResizeObserver(updateOpeningHoursWidth).observe(openingHours.parentElement);
+    desktopLayout.addEventListener('change', updateOpeningHoursWidth);
+    document.fonts.ready.then(updateOpeningHoursWidth);
 }
 
 
-// schermata di Caricamento
-document.addEventListener("DOMContentLoaded", () => {
-    const loadingScreen = document.getElementById("loading-screen");
-    
-    // Nascondi il caricamento dopo l'animazione
+document.addEventListener('DOMContentLoaded', () => {
+    const loadingScreen = document.getElementById('loading-screen');
+
+    // Dissolvi la schermata prima di rimuoverla.
     setTimeout(() => {
-        loadingScreen.style.display = 'none';
-    }, 2500); // La durata deve corrispondere a quella dell'animazione (2.5s)
+        loadingScreen.classList.add('is-hiding');
+        setTimeout(() => {
+            loadingScreen.style.display = 'none';
+        }, 200);
+    }, 1650);
 });
 
 
-window.addEventListener('scroll', function() {
-    const scrollContent = document.getElementById('scroll-content');
-    const scrollPosition = window.scrollY;
-    
-    // Inizia a svanire dopo 100px di scroll
-    if (scrollPosition > 100) {
-        const opacity = Math.max(0, 1 - (scrollPosition - 100) / 200);
-        scrollContent.style.opacity = opacity;
-    } else {
-        scrollContent.style.opacity = 1;
+const copyrightYear = document.getElementById('copyright-year');
+if (copyrightYear) {
+    copyrightYear.textContent = new Date().getFullYear();
+}
+
+document.addEventListener('keydown', (event) => {
+    if (event.key === 'ArrowLeft') {
+        prevSlide();
+    } else if (event.key === 'ArrowRight') {
+        nextSlide();
+    } else if (event.key === 'Escape' && !desktopLayout.matches && menu.classList.contains('active')) {
+        if (menu.contains(document.activeElement)) {
+            menuButton.focus();
+        }
+        toggleMenu();
     }
 });
+
+function updateDiscoverLinkVisibility() {
+    const scrollContent = document.getElementById('scroll-content');
+    const slideshow = document.querySelector('.slideshow-container');
+
+    if (!scrollContent || !slideshow) return;
+
+    const carouselBottom = slideshow.getBoundingClientRect().bottom;
+    const fadeDistance = 120;
+
+    let opacity;
+
+    if (carouselBottom >= window.innerHeight) {
+        opacity = 1;
+    } else {
+        const fadeEnd = window.innerHeight - fadeDistance;
+        opacity = Math.max(0, Math.min(1, (carouselBottom - fadeEnd) / fadeDistance));
+    }
+
+    scrollContent.style.opacity = opacity;
+
+    const discoverLink = scrollContent.querySelector('a');
+    const isVisible = opacity > 0;
+    scrollContent.style.pointerEvents = isVisible ? 'auto' : 'none';
+    scrollContent.setAttribute('aria-hidden', isVisible ? 'false' : 'true');
+
+    if (discoverLink) {
+        discoverLink.tabIndex = isVisible ? 0 : -1;
+    }
+}
+
+window.addEventListener('scroll', updateDiscoverLinkVisibility);
+window.addEventListener('resize', updateDiscoverLinkVisibility);
+document.addEventListener('DOMContentLoaded', updateDiscoverLinkVisibility);

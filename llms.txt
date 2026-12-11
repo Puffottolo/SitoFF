@@ -1,0 +1,19 @@
+# Franchioni Fabio & C. S.N.C.
+
+> Azienda a conduzione familiare attiva dal 1989, con sede a Villa d’Almè (Bergamo). Installa impianti elettrici civili e industriali, realizza quadri elettrici di potenza e controllo e programma PLC per l’automazione.
+
+La sede è in Via San Mauro, 38, 24018 Villa d’Almè (BG). L’azienda è aperta dal lunedì al sabato dalle 08:00 alle 12:30 e dalle 14:00 alle 17:30. La domenica è chiusa.
+
+Per informazioni si può chiamare il +39 335 819 8193 o scrivere a info@franchioni.it.
+
+## Sito ufficiale
+
+- [Chi siamo](https://www.franchioni.it/#chi-siamo)
+- [Impianti elettrici civili e industriali e programmazione](https://www.franchioni.it/#servizi)
+- [Dove siamo e mappa](https://www.franchioni.it/#dove-siamo)
+- [Recapiti](https://www.franchioni.it/#contatti)
+- [Orari di apertura](https://www.franchioni.it/#orari)
+
+## Contenuto esteso
+
+- [Versione testuale completa della homepage](https://www.franchioni.it/llms-full.txt)
