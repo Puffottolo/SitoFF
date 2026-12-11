@@ -34,7 +34,6 @@
     <link rel="canonical" href="https://www.franchioni.it/">
     <link rel="describedby" href="./llms.txt" type="text/plain">
     
-    <link rel="dns-prefetch" href="https://www.google.com">
     <link rel="manifest" href="./manifest.json">
     <!-- Preload della prima immagine dello slideshow per LCP -->
     <link rel="preload" as="image" href="./assets/images/Carosello/Scaricatore_2.jpg" fetchpriority="high">
@@ -49,6 +48,7 @@
     <link rel="apple-touch-icon" href="./assets/images/icons/icon-192.png">
     <link rel="icon" type="image/png" sizes="192x192" href="./assets/images/icons/icon-192.png">
     <link rel="icon" type="image/png" sizes="512x512" href="./assets/images/icons/icon-512.png">
+    <noscript><style>#loading-screen { display: none; }</style></noscript>
     
     <!-- Schema.org Structured Data for Local Business -->
     <script type="application/ld+json">
@@ -254,12 +254,21 @@
             <div class="content flex flex-col gap-8 p-8 pb-6">
                 <h2 id="dove-siamo" class="text-4xl font-semibold">Dove siamo</h2>
             </div>
-            <iframe
-                class="location-map"
-                title="Mappa FRANCHIONI FABIO & C. S.N.C."
-                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3758.8146709831417!2d9.622171576941879!3d45.75575331393775!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x467175056e17ea4d%3A0xc40221f9eec20332!2sFRANCHIONI%20FABIO%20%26%20C.%20S.N.C.!5e1!3m2!1sit!2sit!4v1762186430800!5m2!1sit!2sit"
-                allowfullscreen="" loading="lazy"
-                referrerpolicy="no-referrer-when-downgrade"></iframe>
+            <div class="location-map map-preview" id="map-preview">
+                <img class="map-preview-image" src="./assets/images/villa-d-alme-agea-2024.webp" alt="" loading="lazy" width="2000" height="1000">
+                <div class="mx-auto max-w-lg px-5 py-5 text-center">
+                    <p class="font-semibold">Via San Mauro, 38, 24018 Villa d’Almè (BG)</p>
+                    <p class="mt-2 text-sm" id="map-consent-description">Se attivi la mappa, Google riceve il tuo indirizzo IP e dati del browser. Può usare cookie anche per misurazione e personalizzazione. Puoi revocare il consenso quando vuoi. <a class="whitespace-nowrap underline" href="./privacy.html#cookie-e-mappa">Privacy e cookie</a>.</p>
+                    <button class="mt-4 rounded-full bg-[var(--brand-color)] px-5 py-3 font-semibold text-white" id="load-map" type="button" aria-describedby="map-consent-description" hidden>Acconsento e carico la mappa</button>
+                    <p class="mt-3 text-sm"><a class="underline" href="https://maps.app.goo.gl/dUTQNTor2mZBYJ3G7" rel="noreferrer">Apri su Google Maps</a></p>
+                </div>
+                <p class="px-2 py-1 text-center text-xs"><a class="underline" href="https://geodati.gov.it/geoportal-catalog/rest/metadata/item/agea%3AOI%3AORTOIMMAGINI%3Am005%2B-%2B%2B-%2B2026-09-25%2B13%3A30%3A51/html" rel="noreferrer">Ortofoto AGEA, volo 2024</a> · Ritaglio · <a class="whitespace-nowrap underline" href="https://creativecommons.org/licenses/by/4.0/deed.it" rel="noreferrer">CC BY 4.0</a></p>
+            </div>
+            <div id="map-content" data-src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3758.8146709831417!2d9.622171576941879!3d45.75575331393775!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x467175056e17ea4d%3A0xc40221f9eec20332!2sFRANCHIONI%20FABIO%20%26%20C.%20S.N.C.!5e1!3m2!1sit!2sit!4v1762186430800!5m2!1sit!2sit" hidden>
+                <div class="flex justify-center bg-gray-50">
+                    <button class="px-5 py-3 text-sm underline" id="unload-map" type="button">Revoca il consenso e chiudi la mappa</button>
+                </div>
+            </div>
         </section>
 
         <section class="py-8" aria-labelledby="contatti">
@@ -288,7 +297,7 @@
                                     </tr>
                                     <tr>
                                         <th scope="row">Indirizzo:</th>
-                                        <td><a class="underline decoration-black" target="_blank"
+                                        <td><a class="underline decoration-black" target="_blank" rel="noopener noreferrer"
                                             href="https://maps.app.goo.gl/dUTQNTor2mZBYJ3G7">Via San Mauro, 38, 24018 Villa d'Almè, Bergamo</a></td>
                                     </tr>
                                 </tbody>
@@ -338,8 +347,7 @@
 
         <div class="footer text-center p-2">Copyright © <span id="copyright-year">2026</span> FRANCHIONI FABIO & C. S.N.C. - C.F. / P.IVA: <a class="underline"
                 target="_blank" href="https://www.ufficiocamerale.it/4543/franchioni-fabio-c-snc">01958680165</a> -
-            Tutti i diritti riservati
-            <div class="mt-1"><a class="text-[var(--nav-hover-color)] underline" href="./privacy.html">Privacy e cookie</a></div>
+            Tutti i diritti riservati <span class="whitespace-nowrap">- <a class="underline" href="./privacy.html">Privacy e cookie</a></span>
         </div>
 
         <!-- <div class="crediti text-center small-text">Website created by Giovanni Franchioni</div>

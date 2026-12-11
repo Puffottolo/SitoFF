@@ -181,6 +181,39 @@ if (openingHours) {
     document.fonts.ready.then(updateOpeningHoursWidth);
 }
 
+const mapPreview = document.getElementById('map-preview');
+const mapContent = document.getElementById('map-content');
+
+if (mapPreview && mapContent) {
+    const loadMapButton = document.getElementById('load-map');
+    const unloadMapButton = document.getElementById('unload-map');
+
+    loadMapButton.addEventListener('click', () => {
+        if (!mapContent.hidden) return;
+
+        const mapFrame = document.createElement('iframe');
+        mapFrame.className = 'location-map';
+        mapFrame.title = 'Mappa Franchioni Fabio & C. S.N.C.';
+        mapFrame.referrerPolicy = 'no-referrer';
+        mapFrame.allowFullscreen = true;
+        mapFrame.src = mapContent.dataset.src;
+        mapContent.append(mapFrame);
+
+        mapContent.hidden = false;
+        mapPreview.hidden = true;
+        unloadMapButton.focus();
+    });
+
+    unloadMapButton.addEventListener('click', () => {
+        mapContent.querySelector('iframe')?.remove();
+        mapPreview.hidden = false;
+        mapContent.hidden = true;
+        loadMapButton.focus();
+    });
+
+    loadMapButton.hidden = false;
+}
+
 
 document.addEventListener('DOMContentLoaded', () => {
     const loadingScreen = document.getElementById('loading-screen');
