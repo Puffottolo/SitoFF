@@ -241,6 +241,14 @@ button.arrow {
     right: 10px;
 }
 
+.arrow.left span {
+    transform: translateX(-1px);
+}
+
+.arrow.right span {
+    transform: translateX(1px);
+}
+
 .content {
     max-width: 1400px;
     margin: auto;
