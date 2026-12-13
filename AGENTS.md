@@ -2,7 +2,7 @@
 
 ## Struttura del sito
 
-- Il sito è statico ed è pubblicato su GitHub Pages all’indirizzo canonico `https://www.franchioni.it/`. La home è in `index.html`, la pagina di errore in `404.html` e l’informativa in `privacy.html`.
+- Il sito è statico ed è pubblicato su Vercel all’indirizzo canonico `https://www.franchioni.it/`. La home è in `index.html`, la pagina di errore in `404.html` e l’informativa in `privacy.html`.
 - Gli stili personalizzati sono in `assets/styles.css` e il JavaScript della home in `assets/script.js`. `assets/tailwind.generated.css` è generato da Tailwind a partire da `assets/tailwind.css` e dalle pagine elencate in `tailwind.config.js`.
 
 ## Verifica delle modifiche
@@ -13,7 +13,7 @@
 ## Contenuti e pubblicazione
 
 - Quando cambiano recapiti, orari o servizi, controlla le copie delle stesse informazioni in home, nei dati strutturati e in `llms.txt` e `llms-full.txt`. Quando cambiano URL o ancore, verifica i collegamenti interessati, i canonical e `sitemap.xml`.
-- `.github/workflows/pages.yml` pubblica `main` su GitHub Pages. `.github/workflows/beta-check.yml` valida e prepara l’artefatto beta. Quando aggiungi, rinomini o rimuovi un file pubblico, verifica entrambi gli elenchi dei file inclusi. Aggiungi le nuove pagine HTML che usano Tailwind ai percorsi di `tailwind.config.js`.
+- Vercel gestisce la pubblicazione. Il file `.github/workflows/pages.yml` contiene la configurazione del precedente deploy su GitHub Pages, disattivato. `.github/workflows/beta-check.yml` valida e prepara l’artefatto beta. Quando aggiungi, rinomini o rimuovi un file pubblico, verifica che sia incluso nel deploy Vercel e nell’artefatto beta. Aggiungi le nuove pagine HTML che usano Tailwind ai percorsi di `tailwind.config.js`.
 
 ## Verifica dell’informativa privacy
 
