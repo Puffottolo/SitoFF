@@ -444,7 +444,7 @@ button.arrow {
     background-color: var(--brand-color);
     box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
     z-index: 1000;
-    transition-property: top, left, width, padding, border-radius, opacity, background-color;
+    transition-property: top, left, width, padding, border-radius, background-color;
     transition-duration: 180ms;
     transition-timing-function: ease;
 }
@@ -468,6 +468,7 @@ button.arrow {
         box-shadow: none;
         filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.1));
         overflow: hidden;
+        transition-property: top, left, width, padding, border-radius;
     }
 
     .header-bar {
@@ -490,9 +491,8 @@ button.arrow {
     left: var(--page-gutter);
     width: calc(100% - 2 * var(--page-gutter));
     padding: var(--floating-header-padding);
-    background-color: var(--brand-color);
+    background-color: color-mix(in srgb, var(--brand-color) 90%, transparent);
     border-radius: var(--header-radius);
-    opacity: 90%;
     transition-duration: 300ms;
 }
 
@@ -522,6 +522,10 @@ button.arrow {
     background-color: var(--brand-color);
 }
 
+.header.scrolled #menu {
+    background-color: transparent;
+}
+
 .menu-links {
     display: flex;
     gap: 10px;
@@ -529,6 +533,10 @@ button.arrow {
 }
 
 @media (width < 1024px) {
+    .header.scrolled .header-bar {
+        background-color: transparent;
+    }
+
     #menu {
         display: grid;
         container-type: inline-size;
@@ -553,6 +561,7 @@ button.arrow {
     }
 
     .menu-links {
+        color: #ffffff;
         position: relative;
         flex-direction: column;
         gap: clamp(0.375rem, 1.6svh, 0.75rem);
@@ -562,13 +571,18 @@ button.arrow {
         line-height: 1.5;
     }
 
+    .menu-links .navboxes {
+        text-decoration: underline;
+    }
+
     .menu-links::before {
         content: "";
         position: absolute;
         inset-block-start: 0;
-        inset-inline: 10px;
+        /* Il padding della barra e il margine del logo sommano 1rem. */
+        inset-inline: 1rem;
         height: 1px;
-        background-color: var(--nav-hover-color);
+        background-color: #dce2e7;
     }
 }
 
