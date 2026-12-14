@@ -4,6 +4,7 @@
     --text-color: #1a1a18;
     --anchor-offset: 130px;
     --page-gutter: 10px;
+    --floating-header-padding: 10px;
     --card-padding: 20px;
 }
 
@@ -294,6 +295,11 @@ button.arrow {
 }
 
 @media (width < 1024px) {
+    .intro-copy {
+        /* Il padding della barra e il margine del logo sommano 1rem. */
+        padding-inline-start: calc(var(--floating-header-padding) + 1rem);
+    }
+
     .service {
         text-align: left;
     }
@@ -483,7 +489,7 @@ button.arrow {
     top: 10px;
     left: var(--page-gutter);
     width: calc(100% - 2 * var(--page-gutter));
-    padding: 10px;
+    padding: var(--floating-header-padding);
     background-color: var(--brand-color);
     border-radius: var(--header-radius);
     opacity: 90%;
