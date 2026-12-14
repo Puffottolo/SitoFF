@@ -4,6 +4,7 @@
     --text-color: #1a1a18;
     --anchor-offset: 130px;
     --page-gutter: 10px;
+    --card-padding: 20px;
 }
 
 html {
@@ -250,12 +251,16 @@ button.arrow {
 }
 
 .content {
+    width: calc(100% - 2 * var(--page-gutter));
     max-width: 1400px;
     margin: auto;
 }
 
+.intro-copy {
+    padding-inline: var(--card-padding);
+}
+
 .card-grid {
-    width: calc(100% - 2 * var(--page-gutter));
     gap: 20px;
     padding-block: 10px;
 }
@@ -268,7 +273,7 @@ button.arrow {
     flex-direction: column;
     border-radius: 28px;
     background-color: #f5f5f7;
-    padding: 20px;
+    padding: var(--card-padding);
     box-shadow: 0 2px 8px rgba(0, 0, 0, 0.22);
 }
 
